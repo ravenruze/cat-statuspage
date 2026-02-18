@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ipbcat-statuspage</title>
+    <style>
+      @font-face {
+        font-family: "fontCascadia"; /* Nama bebas yang akan kamu panggil nanti */
+        src: url("CascadiaCode-SemiBold.ttf"); /* Nama file font kamu harus persis sama */
+      }
+      /* CSS: Bagian menghias kotak */
+      body {
+        font-family: "fontCascadia", sans-serif;
+        background-color: #dcd7c2; /* Warna gelap ala hacker/DevOps */
+        color: rgb(163, 115, 10);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      /* Ini adalah DIV (kotak) utama kita */
+      .wadah-utama p {
+        text-align: center;
+        margin-top: 100px;
+        font-size: 1.2rem;
+      }
+
+      /* Kotak khusus untuk tempat kucing (Sprite) */
+      .kotak-kucing {
+        width: 150px;
+        height: 150px;
+
+        margin: 20px auto;
+      }
+
+      .status-online {
+        color: #03d030; /* Hijau kalau nyala */
+        font-weight: bold;
+      }
+      .kotak-kucing {
+        width: 48px; /* Hasil pembagian: 288 / 6 */
+        height: 48px; /* Coba cek tinggi gambar kamu, biasanya kotak (48x48) */
+        margin: 20px auto;
+
+        background-image: url("Walk.png");
+        background-repeat: no-repeat;
+
+        /* Gunakan steps(6) sesuai jumlah frame */
+        animation: jalan-kucing 0.8s steps(6) infinite;
+
+        /* Tambahkan ini agar pixel art tidak blur saat diperbesar */
+        image-rendering: pixelated;
+        transform: scale(
+          4
+        ); /* Opsional: Biar kucingnya kelihatan lebih besar 2x lipat */
+      }
+
+      @keyframes jalan-kucing {
+        from {
+          background-position: 0px;
+        }
+        to {
+          background-position: -288px;
+        } /* Lebar TOTAL gambar kamu */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wadah-utama">
+      <img src="logo ipb.png" alt="Logo IPB" />
+      <h1>IPBcat Status Page</h1>
+
+      <div class="kotak-kucing"></div>
+
+      <p>Status: <span class="status-online">AMAN!</span></p>
+    </div>
+  </body>
+</html>
